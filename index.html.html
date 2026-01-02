@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>إلى سندوس ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff5f9e, #ffc371);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    direction: rtl;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 330px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 2s;
+}
+
+h1 {
+    color: #ff3b7a;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    background: #ff3b7a;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #e62e68;
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+}
+
+.deer {
+    font-size: 60px;
+    animation: jump 1s infinite;
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes jump {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-600px); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>سندوس ❤️</h1>
+    <p>عندي رسالة صغيرة إلك…<br>اضغطي الزر 🌸</p>
+    <button onclick="showSurprise()">اضغطي هون</button>
+
+    <div id="surprise">
+        <div class="deer">🦌</div>
+        <p id="text"></p>
+    </div>
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+    document.getElementById("text").innerText = "سندوس… 🌸";
+
+    setTimeout(() => {
+        document.getElementById("text").innerText =
+        "إنتِ أجمل صديقة عرفتها بحياتي ❤️";
+    }, 2000);
+
+    setTimeout(() => {
+        document.getElementById("text").innerText =
+        "وجودك لحالو هدية… وأنا محظوظ فيك كتير ✨";
+    }, 4000);
+
+    createHearts();
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
